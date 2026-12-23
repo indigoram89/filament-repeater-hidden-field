@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Examples\Schemas;
 
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
@@ -15,9 +16,8 @@ class ExampleForm
                 Repeater::make('items')
                     ->minItems(1)
                     ->schema([
-                        TextInput::make('hidden')
-                            ->default('value')
-                            ->hidden(),
+                        Hidden::make('hidden')
+                            ->default('value'),
 
                         TextInput::make('name')
                             ->required(),
